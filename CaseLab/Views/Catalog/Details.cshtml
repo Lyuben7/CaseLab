@@ -1,0 +1,45 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    var similar = (IEnumerable<Product>)ViewBag.Similar;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<section class="section">
+    <div class="container">
+        <p class="breadcrumbs"><a asp-action="Index">Каталог</a> / <span>@Model.Name</span></p>
+        <div class="product-layout">
+            <div class="product-image-large">
+                <img src="@Model.Image" alt="Кейс @Model.Name">
+            </div>
+            <div class="product-info">
+                <p class="eyebrow">@Model.Category</p>
+                <h1>@Model.Name</h1>
+                <div class="big-price">@PriceHelper.Euro(Model.Price)</div>
+                <p>@Model.Details</p>
+                <div class="product-specs">
+                    <div><span>Цвят</span><strong>@Model.Color</strong></div>
+                    <div><span>Материал (примерен)</span><strong>@Model.Material</strong></div>
+                    <div><span>Модел телефон</span><strong>iPhone 15 (примерен)</strong></div>
+                </div>
+                <form asp-controller="Cart" asp-action="Add" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="slug" value="@Model.Slug" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" class="btn">Добави в количката</button>
+                </form>
+                <p class="small-note">Илюстрацията и характеристиките са примерни. Няма реална продажба.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section white-section">
+    <div class="container">
+        <div class="section-heading"><h2>Още модели</h2></div>
+        <div class="product-grid">
+            @foreach (var product in similar)
+            {
+                <partial name="_ProductCard" model="product" />
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,73 @@
+@model CaseLab.Models.CheckoutViewModel
+@using CaseLab.Helpers
+@{
+    ViewData["Title"] = "Завърши поръчката";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">ПОРЪЧКА</p>
+        <h1>Завърши поръчката</h1>
+        <p>Попълни данните за доставка. Демонстрационна поръчка — не се извършва реално плащане.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="checkout-layout">
+            <div class="checkout-form-col">
+                <h2>Данни за доставка</h2>
+                <form asp-action="Index" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="CustomerName">Имe и фамилия</label>
+                        <input asp-for="CustomerName" class="form-control" placeholder="Иван Иванов" autocomplete="name" />
+                        <span asp-validation-for="CustomerName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CustomerEmail">Имейл адрес</label>
+                        <input asp-for="CustomerEmail" class="form-control" placeholder="ivan@example.com" autocomplete="email" />
+                        <span asp-validation-for="CustomerEmail" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Phone">Телефон</label>
+                        <input asp-for="Phone" class="form-control" placeholder="+359 88 888 8888" autocomplete="tel" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Address">Адрес за доставка</label>
+                        <input asp-for="Address" class="form-control" placeholder="ул. Пример 1" autocomplete="street-address" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="City">Град</label>
+                        <input asp-for="City" class="form-control" placeholder="София" autocomplete="address-level2" />
+                        <span asp-validation-for="City" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-checkout">Потвърди поръчката</button>
+                </form>
+            </div>
+            <div class="checkout-summary">
+                <h3>Вашата поръчка</h3>
+                @foreach (var item in Model.Items)
+                {
+                    <div class="cart-item">
+                        <img src="@item.Product.Image" alt="@item.Product.Name" />
+                        <div>
+                            <strong>@item.Product.Name</strong>
+                            <small>@PriceHelper.Euro(item.Product.Price) × @item.Quantity</small>
+                            <small>= @PriceHelper.Euro(item.LineTotal)</small>
+                        </div>
+                    </div>
+                }
+                <div class="order-total" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+                    <strong>Общо: @PriceHelper.Euro(Model.Total)</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,34 @@
+@model CaseLab.Models.Product
+@{
+    ViewData["Title"] = "Редактирай продукт – Админ";
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">АДМИНИСТРАЦИЯ</p>
+        <h1>Редактирай продукт</h1>
+    </div>
+</section>
+<section class="section">
+    <div class="container" style="max-width:640px;">
+        <form asp-action="EditProduct" asp-route-id="@Model.Id" method="post" class="contact-form account-form">
+            <input type="hidden" asp-for="Id" />
+            <label asp-for="Slug">Slug <input asp-for="Slug"></label>
+            <span asp-validation-for="Slug" class="account-message"></span>
+            <label asp-for="Name">Наименование <input asp-for="Name"></label>
+            <span asp-validation-for="Name" class="account-message"></span>
+            <label asp-for="Category">Категория <input asp-for="Category"></label>
+            <label asp-for="Price">Цена <input asp-for="Price"></label>
+            <span asp-validation-for="Price" class="account-message"></span>
+            <label asp-for="Color">Цвят <input asp-for="Color"></label>
+            <label asp-for="Material">Материал <input asp-for="Material"></label>
+            <label asp-for="Image">Изображение (URL) <input asp-for="Image"></label>
+            <label asp-for="Description">Кратко описание <input asp-for="Description"></label>
+            <label asp-for="Details">Пълно описание
+                <textarea asp-for="Details" rows="4"></textarea>
+            </label>
+            <button type="submit" class="btn account-submit">Запази промените</button>
+            <div asp-validation-summary="ModelOnly" class="account-message"></div>
+        </form>
+        <p style="margin-top:14px;"><a asp-action="Products" class="btn btn-outline btn-small">← Назад</a></p>
+    </div>
+</section>

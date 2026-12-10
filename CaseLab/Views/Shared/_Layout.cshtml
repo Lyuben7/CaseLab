@@ -1,0 +1,146 @@
+﻿@inject CartService Cart
+@{
+    var current = ViewContext.RouteData.Values["action"]?.ToString();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CaseLab - дипломен уеб проект за магазин за кейсове.">
+    <title>@ViewData["Title"] | CaseLab</title>
+    <link rel="icon" href="~/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+<body>
+    <div class="topbar">CaseLab · Кейсове с характер</div>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a asp-controller="Home" asp-action="Index" class="brand" aria-label="CaseLab - Начало">case<span>lab.</span></a>
+            <nav class="main-nav" aria-label="Основно меню">
+                <a asp-controller="Home" asp-action="Index" class="@(controller == "Home" && current == "Index" ? "active" : null)">Начало</a>
+                <a asp-controller="Catalog" asp-action="Index" class="@(controller == "Catalog" ? "active" : null)">Каталог</a>
+                <a asp-controller="Home" asp-action="About" class="@(current == "About" ? "active" : null)">За нас</a>
+                <a asp-controller="Home" asp-action="Creator" class="@(current == "Creator" ? "active" : null)">За автора</a>
+                <a asp-controller="Contact" asp-action="Index" class="@(controller == "Contact" ? "active" : null)">Контакти</a>
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="Account" asp-action="Register" class="@(controller == "Account" && current == "Register" ? "active" : null)">Регистрация</a>
+                }
+                @if (User.FindFirst("IsAdmin")?.Value == "True")
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="@(controller == "Admin" ? "active" : null)">Админ панел</a>
+                    <a asp-controller="Admin" asp-action="Orders">Поръчки</a>
+                }
+            </nav>
+            <div class="header-actions">
+                <a asp-controller="Account" asp-action="Login" class="account-shortcut @(controller == "Account" ? "current" : null)">
+                    @(User.Identity?.IsAuthenticated == true ? "Профил" : "Вход")
+                </a>
+                <button type="button" class="icon-button" id="open-cart" aria-label="Отвори количката">🛍 <span id="cart-count" class="count">@Cart.Count</span></button>
+                <button type="button" class="icon-button menu-button" id="menu-button" aria-label="Отвори менюто" aria-controls="mobile-nav" aria-expanded="false">☰</button>
+            </div>
+        </div>
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Мобилно меню">
+            <a asp-controller="Home" asp-action="Index">Начало</a>
+            <a asp-controller="Catalog" asp-action="Index">Каталог</a>
+            <a asp-controller="Home" asp-action="About">За нас</a>
+            <a asp-controller="Home" asp-action="Creator">За автора</a>
+            <a asp-controller="Account" asp-action="Login">Вход / Профил</a>
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-controller="Account" asp-action="Register">Регистрация</a>
+            }
+            @if (User.FindFirst("IsAdmin")?.Value == "True")
+            {
+                <a asp-controller="Admin" asp-action="Index">Админ панел</a>
+            }
+            <a asp-controller="Contact" asp-action="Index">Контакти</a>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div>
+                <a asp-controller="Home" asp-action="Index" class="brand">case<span>lab.</span></a>
+                <p>Демонстрационен магазин за кейсове за телефони.<br>ASP.NET учебен проект със SQLite, без реални продажби.</p>
+            </div>
+            <div>
+                <strong>Страници</strong>
+                <a asp-controller="Catalog" asp-action="Index">Каталог</a>
+                <a asp-controller="Home" asp-action="About">За нас</a>
+                <a asp-controller="Home" asp-action="Creator">За автора</a>
+                <a asp-controller="Contact" asp-action="Index">Контакти</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© CaseLab · Учебен проект</span>
+            <span>ASP.NET + SQLite</span>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <aside id="cart-panel" class="cart-panel" role="dialog" aria-modal="true" aria-label="Количка" aria-hidden="true">
+        <div class="cart-heading">
+            <h2>Количка</h2>
+            <button type="button" id="close-cart" class="icon-button" aria-label="Затвори">✕</button>
+        </div>
+        <div id="cart-items">
+            @if (Cart.GetItems().Count == 0)
+            {
+                <p class="muted">Количката е празна.</p>
+            }
+            else
+            {
+                @foreach (var item in Cart.GetItems())
+                {
+                    <div class="cart-item">
+                        <img src="@item.Product.Image" alt="@item.Product.Name">
+                        <div>
+                            <strong>@item.Product.Name</strong>
+                            <small>@PriceHelper.Euro(item.Product.Price) за брой</small>
+                            <div class="quantity">
+                                <form asp-controller="Cart" asp-action="Change" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="slug" value="@item.Product.Slug" />
+                                    <input type="hidden" name="amount" value="-1" />
+                                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                    <button type="submit" aria-label="Намали">−</button>
+                                </form>
+                                <span>@item.Quantity</span>
+                                <form asp-controller="Cart" asp-action="Change" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="slug" value="@item.Product.Slug" />
+                                    <input type="hidden" name="amount" value="1" />
+                                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                    <button type="submit" aria-label="Увеличи">+</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <div id="cart-summary">
+            @if (Cart.GetItems().Count == 0)
+            {
+                <p><a asp-controller="Catalog" asp-action="Index" class="btn">Виж каталога</a></p>
+            }
+            else
+            {
+                <div class="cart-total"><span>Общо:</span><span>@PriceHelper.Euro(Cart.Total)</span></div>
+                <a asp-controller="Checkout" asp-action="Index" class="btn btn-checkout">Завърши поръчката →</a>
+            }
+        </div>
+    </aside>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,85 @@
+@model ContactMessage
+@{
+    ViewData["Title"] = "Контакти";
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">ВРЪЗКА С НАС</p>
+        <h1>Контакти</h1>
+        <p>Имате въпрос за модел, цвят или съвместимост? Използвайте формата за запитване по-долу.</p>
+    </div>
+</section>
+
+<section class="section contact-section">
+    <div class="container contact-layout">
+        <div class="contact-column">
+            <div class="section-heading">
+                <h2>Свържете се с нас</h2>
+                <p>Попълнете данните и напишете въпроса си. Съобщенията се записват в SQLite.</p>
+            </div>
+            <form asp-action="Index" method="post" class="contact-form contact-form-clean">
+                <div class="contact-form-row">
+                    <label asp-for="Name">Име
+                        <input asp-for="Name" placeholder="Вашето име" autocomplete="name">
+                    </label>
+                    <label asp-for="Email">Имейл адрес
+                        <input asp-for="Email" placeholder="example@email.com" autocomplete="email">
+                    </label>
+                </div>
+                <label asp-for="Subject">Тема
+                    <select asp-for="Subject">
+                        <option value="">Изберете тема</option>
+                        <option value="Продукт и дизайн">Въпрос за продукт или дизайн</option>
+                        <option value="Съвместимост">Съвместимост с телефон</option>
+                        <option value="Друго">Друго запитване</option>
+                    </select>
+                </label>
+                <label asp-for="Message">Съобщение
+                    <textarea asp-for="Message" rows="6" placeholder="Опишете накратко с какво можем да помогнем…"></textarea>
+                </label>
+                <div class="contact-actions">
+                    <button type="submit" class="btn">Изпрати запитване</button>
+                </div>
+                <div asp-validation-summary="All" class="form-result"></div>
+                @if (TempData["ContactSuccess"] is string success)
+                {
+                    <p class="form-result">@success</p>
+                }
+            </form>
+        </div>
+
+        <div class="contact-column">
+            <div class="section-heading">
+                <h2>Къде е създаден проектът?</h2>
+                <p>Местоположение на училището на авторката.</p>
+            </div>
+            <div class="map-box" id="school-map">
+                <iframe
+                    title="Карта с местоположението на ПГ по механотехника Проф. Цветан Лазаров, Пловдив"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2959.0579396534276!2d24.750958676468954!3d42.12764284975291!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14acd053d174fcc7:0x3ce6bf6b94340b10!2z0LYu0LouINCl0YDQuNGB0YLQviDQkdC-0YLQtdCyIC0g0KHQtdCy0LXRgNCu0LbQtdC9LCDRg9C7LiDigJ7QkdGA0LDRgtGPINCR0YrQutGB0YLQvtC94oCcIDcx0JAsIDQwMzAg0J_Qu9C-0LLQtNC40LI!5e0!3m2!1sbg!2sbg!4v1774427637654!5m2!1sbg!2sbg"
+                    width="600"
+                    height="360"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    sandbox="allow-scripts allow-same-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="map-details">
+                <p class="eyebrow">ПЛОВДИВ</p>
+                <h3>Професионална гимназия по механотехника „Проф. Цветан Лазаров“</h3>
+                <p class="map-address">ул. „Братя Бъкстон“ №71А, Пловдив, България</p>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%D0%9F%D0%93%D0%9C%D0%A2%20%D0%9F%D1%80%D0%BE%D1%84.%20%D0%A6%D0%B2%D0%B5%D1%82%D0%B0%D0%BD%20%D0%9B%D0%B0%D0%B7%D0%B0%D1%80%D0%BE%D0%B2%2C%20%D0%91%D1%80%D0%B0%D1%82%D1%8F%20%D0%91%D1%8A%D0%BA%D1%81%D1%82%D0%BE%D0%BD%2071%D0%90%2C%20%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2" target="_blank" rel="noopener noreferrer">Виж в Google Maps <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section contact-help">
+    <div class="container">
+        <div class="contact-help-inner">
+            <h2>Как да изберете подходящ кейс?</h2>
+            <p>Проверете точния модел на телефона си и разгледайте описанията на продуктите. Ако се колебаете между два дизайна, може да ги сравните в каталога.</p>
+            <a class="btn btn-outline" asp-controller="Catalog" asp-action="Index">Към каталога</a>
+        </div>
+    </div>
+</section>

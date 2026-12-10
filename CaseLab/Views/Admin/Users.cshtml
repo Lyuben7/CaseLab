@@ -1,0 +1,36 @@
+@model IEnumerable<CaseLab.Models.User>
+@{
+    ViewData["Title"] = "Потребители – Админ";
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">АДМИНИСТРАЦИЯ</p>
+        <h1>Потребители</h1>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="contact-form" style="overflow-x:auto;">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Потребителско име</th><th>Имейл</th><th>Показвано име</th><th>Администратор</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.Id</td>
+                        <td>@u.Username</td>
+                        <td>@u.Email</td>
+                        <td>@u.DisplayName</td>
+                        <td>@(u.IsAdmin ? "✓ Да" : "—")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-top:16px;"><a asp-action="Index" class="btn btn-outline btn-small">← Табло</a></p>
+    </div>
+</section>

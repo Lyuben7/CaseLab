@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Начало";
+}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <p class="eyebrow">CASELAB COLLECTION</p>
+            <h1>Кейсът е част от <em>твоя стил.</em></h1>
+            <p class="hero-description">Открий кейсове в нежни цветове, изчистени форми и смели принтове. Избери модел, който допълва телефона и стила ти.</p>
+            <a class="btn" asp-controller="Catalog" asp-action="Index">Разгледай колекцията →</a>
+        </div>
+        <div class="hero-art" aria-label="Илюстрации на кейсове">
+            <img class="art-one" src="~/assets/bow-tique.svg" alt="Розов кейс с панделки">
+            <img class="art-two" src="~/assets/lilac-dream.svg" alt="Лилав кейс">
+        </div>
+    </div>
+</section>
+<section class="section white-section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">НАШИТЕ ПРЕДЛОЖЕНИЯ</p>
+            <h2>Популярни дизайни</h2>
+            <p>Подбрани кейсове от нашата колекция в SQLite базата данни.</p>
+        </div>
+        <div class="product-grid">
+            @foreach (var product in Model)
+            {
+                <partial name="_ProductCard" model="product" />
+            }
+        </div>
+        <p class="center-link"><a asp-controller="Catalog" asp-action="Index" class="btn btn-outline">Всички кейсове →</a></p>
+    </div>
+</section>
+<section class="section">
+    <div class="container features">
+        <div class="feature"><h3>Различни стилове</h3><p>Пастелни, шарени, изчистени и тъмни кейсове.</p></div>
+        <div class="feature"><h3>Бързо търсене</h3><p>Намери модел по име или избери категория.</p></div>
+        <div class="feature"><h3>Удобна количка</h3><p>Събери любимите си дизайни и прегледай общата стойност.</p></div>
+    </div>
+</section>

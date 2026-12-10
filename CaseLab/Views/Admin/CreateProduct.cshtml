@@ -1,0 +1,33 @@
+@model CaseLab.Models.Product
+@{
+    ViewData["Title"] = "Нов продукт – Админ";
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">АДМИНИСТРАЦИЯ</p>
+        <h1>Нов продукт</h1>
+    </div>
+</section>
+<section class="section">
+    <div class="container" style="max-width:640px;">
+        <form asp-action="CreateProduct" method="post" class="contact-form account-form">
+            <label asp-for="Slug">Slug <input asp-for="Slug" placeholder="напр. new-case"></label>
+            <span asp-validation-for="Slug" class="account-message"></span>
+            <label asp-for="Name">Наименование <input asp-for="Name" placeholder="Наименование"></label>
+            <span asp-validation-for="Name" class="account-message"></span>
+            <label asp-for="Category">Категория <input asp-for="Category" placeholder="напр. Пастелни"></label>
+            <label asp-for="Price">Цена <input asp-for="Price" placeholder="9.99"></label>
+            <span asp-validation-for="Price" class="account-message"></span>
+            <label asp-for="Color">Цвят <input asp-for="Color" placeholder="Розов"></label>
+            <label asp-for="Material">Материал <input asp-for="Material" placeholder="Силикон"></label>
+            <label asp-for="Image">Изображение (URL) <input asp-for="Image" placeholder="/assets/my-case.svg"></label>
+            <label asp-for="Description">Кратко описание <input asp-for="Description" placeholder="Кратко описание"></label>
+            <label asp-for="Details">Пълно описание
+                <textarea asp-for="Details" rows="4" placeholder="Подробно описание…"></textarea>
+            </label>
+            <button type="submit" class="btn account-submit">Добави продукт</button>
+            <div asp-validation-summary="ModelOnly" class="account-message"></div>
+        </form>
+        <p style="margin-top:14px;"><a asp-action="Products" class="btn btn-outline btn-small">← Назад</a></p>
+    </div>
+</section>

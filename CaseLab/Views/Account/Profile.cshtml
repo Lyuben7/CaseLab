@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Профил";
+    var email = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">ПРОФИЛ</p>
+        <h1>Вход в профил</h1>
+        <p>Демонстрационен вход с потребител от SQLite базата данни.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container account-container">
+        <div class="account-profile">
+            <div class="account-avatar" aria-hidden="true">✓</div>
+            <p class="eyebrow">ДЕМОНСТРАЦИОНЕН ПРОФИЛ</p>
+            <h2>Успешен вход!</h2>
+            <p class="muted">Влязъл си като @email.</p>
+            <p>Вече можеш да продължиш към каталога или да излезеш от профила.</p>
+            <div class="account-profile-actions">
+                <a asp-controller="Catalog" asp-action="Index" class="btn">Към каталога</a>
+                <form asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline">Изход</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

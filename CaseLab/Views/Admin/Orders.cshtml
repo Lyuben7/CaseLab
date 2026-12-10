@@ -1,0 +1,48 @@
+@model IEnumerable<CaseLab.Models.Order>
+@using CaseLab.Helpers
+@{
+    ViewData["Title"] = "Поръчки – Админ";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">АДМИНИСТРАЦИЯ</p>
+        <h1>Поръчки</h1>
+        <p>Всички поръчки, сортирани от най-новата.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Дата</th>
+                    <th>Клиент</th>
+                    <th>Град</th>
+                    <th>Общо</th>
+                    <th>Артикули</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td>@o.Id</td>
+                        <td>@o.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@o.CustomerName</td>
+                        <td>@o.City</td>
+                        <td>@PriceHelper.Euro(o.Total)</td>
+                        <td>@o.Items.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <p class="muted" style="padding:16px;">Няма поръчки все още.</p>
+        }
+        <p style="margin-top:16px;"><a asp-action="Index" class="btn btn-outline btn-small">← Табло</a></p>
+    </div>
+</section>

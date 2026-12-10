@@ -1,0 +1,23 @@
+@model Product
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<article class="product-card">
+    <a asp-controller="Catalog" asp-action="Details" asp-route-slug="@Model.Slug" class="product-photo">
+        <img src="@Model.Image" alt="Кейс @Model.Name" loading="lazy">
+    </a>
+    <div class="product-body">
+        <span class="product-category">@Model.Category</span>
+        <h3><a asp-controller="Catalog" asp-action="Details" asp-route-slug="@Model.Slug">@Model.Name</a></h3>
+        <p>@Model.Description</p>
+        <div class="product-bottom">
+            <span class="product-price">@PriceHelper.Euro(Model.Price)</span>
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="slug" value="@Model.Slug" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button type="submit" class="btn btn-small">Добави +</button>
+            </form>
+        </div>
+    </div>
+</article>

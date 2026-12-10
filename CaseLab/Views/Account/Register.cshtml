@@ -1,0 +1,41 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">ПРОФИЛ</p>
+        <h1>Създай акаунт</h1>
+        <p>Регистрирай се, за да използваш пълните функции на CaseLab.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container account-container">
+        <form asp-action="Register" method="post" class="contact-form account-form">
+            <h2>Нов акаунт</h2>
+            <p class="muted">Попълни данните по-долу, за да се регистрираш.</p>
+            <label asp-for="Username">Потребителско име
+                <input asp-for="Username" placeholder="напр. maria123" autocomplete="off">
+            </label>
+            <span asp-validation-for="Username" class="account-message"></span>
+            <label asp-for="Email">Имейл
+                <input asp-for="Email" placeholder="example@mail.com" autocomplete="off">
+            </label>
+            <span asp-validation-for="Email" class="account-message"></span>
+            <label asp-for="Password">Парола
+                <input asp-for="Password" placeholder="Поне 6 символа" autocomplete="off">
+            </label>
+            <span asp-validation-for="Password" class="account-message"></span>
+            <label asp-for="ConfirmPassword">Потвърди паролата
+                <input asp-for="ConfirmPassword" placeholder="Повтори паролата" autocomplete="off">
+            </label>
+            <span asp-validation-for="ConfirmPassword" class="account-message"></span>
+            <button type="submit" class="btn account-submit">Регистрирай се</button>
+            <div asp-validation-summary="ModelOnly" class="account-message"></div>
+        </form>
+        <p class="small-note account-note">Паролата се съхранява като хеш, не като обикновен текст.</p>
+        <p class="small-note" style="margin-top:14px; text-align:center;">
+            Вече имаш акаунт? <a asp-controller="Account" asp-action="Login" style="color:var(--purple-dark);font-weight:700;">Влез</a>
+        </p>
+    </div>
+</section>

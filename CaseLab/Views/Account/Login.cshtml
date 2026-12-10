@@ -1,0 +1,43 @@
+@model LoginViewModel
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@{
+    ViewData["Title"] = "Вход";
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">ПРОФИЛ</p>
+        <h1>Вход в профил</h1>
+        <p>Демонстрационен вход с потребител от SQLite базата данни.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container account-container">
+        <form asp-action="Login" method="post" class="contact-form account-form">
+            <h2>Добре дошъл!</h2>
+            <p class="muted">Използвай тестовия профил, за да изпробваш входа.</p>
+            <label asp-for="EmailOrUsername">Потребителско име или имейл
+                <input asp-for="EmailOrUsername" placeholder="demo@caselab.bg или demo" autocomplete="username">
+            </label>
+            <span asp-validation-for="EmailOrUsername" class="account-message"></span>
+            <label asp-for="Password">Парола
+                <input asp-for="Password" placeholder="Парола" autocomplete="current-password">
+            </label>
+            <span asp-validation-for="Password" class="account-message"></span>
+            <button type="submit" class="btn account-submit">Влез</button>
+            <div asp-validation-summary="ModelOnly" class="account-message"></div>
+        </form>
+        @if (Env.IsDevelopment())
+        {
+            <div class="demo-info">
+                <p class="demo-title">Тестови данни</p>
+                <p>Потребителско име: <code>demo</code> или имейл: <code>demo@caselab.bg</code></p>
+                <p>Парола: <code>Case1234</code></p>
+                <p class="muted" style="margin-top:6px;">Администратор: <code>Admin</code> / <code>Admin123!</code></p>
+            </div>
+        }
+        <p class="small-note account-note">Профилът се проверява в SQLite. Паролата се съхранява като хеш, не като обикновен текст.</p>
+        <p class="small-note" style="margin-top:14px; text-align:center;">
+            Нямаш акаунт? <a asp-controller="Account" asp-action="Register" style="color:var(--purple-dark);font-weight:700;">Регистрирай се</a>
+        </p>
+    </div>
+</section>

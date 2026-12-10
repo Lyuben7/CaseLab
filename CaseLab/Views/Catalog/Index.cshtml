@@ -1,0 +1,70 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Каталог";
+    var search = (string)ViewBag.Search;
+    var category = (string)ViewBag.Category;
+    var sort = (string)ViewBag.Sort;
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">ПРОДУКТИ</p>
+        <h1>Каталог с кейсове</h1>
+        <p>Разгледай всички модели и избери цвят или дизайн, който ти допада.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <form method="get" class="filter-bar">
+            <label>Търсене по име
+                <input name="search" type="search" value="@search" placeholder="Например Lilac Dream">
+            </label>
+            <label>Категория
+                <select name="category" onchange="this.form.submit()">
+                    @{
+                        var isAllSelected = string.IsNullOrEmpty(category) || category == "Всички";
+                        var allSel = isAllSelected ? " selected" : "";
+                    }
+                    @Html.Raw("<option value=\"Всички\"" + allSel + ">Всички</option>")
+                    @foreach (var cat in categories)
+                    {
+                        var catSel = (cat == category) ? " selected" : "";
+                        var catEncoded = System.Net.WebUtility.HtmlEncode(cat);
+                        @Html.Raw("<option value=\"" + catEncoded + "\"" + catSel + ">" + catEncoded + "</option>")
+                    }
+                </select>
+            </label>
+            <label>Подреди по
+                <select name="sort" onchange="this.form.submit()">
+                    @{
+                        var isSortDefault = string.IsNullOrEmpty(sort) || sort == "default";
+                        var selDefault = isSortDefault ? " selected" : "";
+                        var selLow = (sort == "low") ? " selected" : "";
+                        var selHigh = (sort == "high") ? " selected" : "";
+                    }
+                    @Html.Raw("<option value=\"default\"" + selDefault + ">По подразбиране</option>")
+                    @Html.Raw("<option value=\"low\"" + selLow + ">Най-ниска цена</option>")
+                    @Html.Raw("<option value=\"high\"" + selHigh + ">Най-висока цена</option>")
+                </select>
+            </label>
+        </form>
+        <div class="catalog-tools">
+            <p class="muted result-count">Намерени продукти: @Model.Count()</p>
+            <a asp-action="Index" class="text-button">Изчисти филтрите</a>
+        </div>
+        @if (!Model.Any())
+        {
+            <p class="empty-message">Няма намерени продукти. Опитай друга дума или категория.</p>
+        }
+        else
+        {
+            <div class="product-grid">
+                @foreach (var product in Model)
+                {
+                    <partial name="_ProductCard" model="product" />
+                }
+            </div>
+        }
+        <p class="small-note catalog-note">Продуктите се зареждат от SQLite. Изображенията и цените са примерни.</p>
+    </div>
+</section>

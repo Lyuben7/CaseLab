@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Админ панел";
+}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">АДМИНИСТРАЦИЯ</p>
+        <h1>Админ панел</h1>
+        <p>Управлявай продуктите, потребителите и съобщенията.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="features">
+            <div class="feature">
+                <h3>Продукти</h3>
+                <p>@ViewBag.ProductCount продукта в каталога</p>
+                <a asp-action="Products" class="btn btn-outline btn-small">Управлявай</a>
+            </div>
+            <div class="feature">
+                <h3>Потребители</h3>
+                <p>@ViewBag.UserCount регистрирани потребителя</p>
+                <a asp-action="Users" class="btn btn-outline btn-small">Виж всички</a>
+            </div>
+            <div class="feature">
+                <h3>Съобщения</h3>
+                <p>@ViewBag.MessageCount съобщения от контактната форма</p>
+            </div>
+            <div class="feature">
+                <h3>Поръчки</h3>
+                <p>@ViewBag.OrderCount поръчки</p>
+                <a asp-action="Orders" class="btn btn-outline btn-small">Виж всички</a>
+            </div>
+        </div>
+    </div>
+</section>

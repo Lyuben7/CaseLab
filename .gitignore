@@ -1,0 +1,22 @@
+# Build output
+CaseLab/bin/
+CaseLab/obj/
+
+# Visual Studio
+CaseLab/.vs/
+.vs/
+
+# SQLite database files
+CaseLab/*.db
+CaseLab/*.db-shm
+CaseLab/*.db-wal
+
+# User secrets & local settings
+CaseLab/appsettings.Development.json
+
+# Agent task files
+.agents/
+
+# OS
+.DS_Store
+Thumbs.db

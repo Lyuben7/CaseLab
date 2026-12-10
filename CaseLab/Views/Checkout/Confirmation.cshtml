@@ -1,0 +1,54 @@
+@model CaseLab.Models.Order
+@using CaseLab.Helpers
+@{
+    ViewData["Title"] = "Поръчката е получена";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">ПОТВЪРЖДЕНИЕ</p>
+        <h1>Поръчката е получена! 🎉</h1>
+        <p>Благодарим ти, @Model.CustomerName!</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="confirmation-box">
+            <p>Поръчка #@Model.Id — @Model.CustomerName</p>
+            <p>@Model.Address, @Model.City</p>
+            <p><strong>Имейл:</strong> @Model.CustomerEmail</p>
+            <p><strong>Телефон:</strong> @Model.Phone</p>
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>Продукт</th>
+                        <th>Бр.</th>
+                        <th>Цена</th>
+                        <th>Сума</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td>@item.Quantity</td>
+                            <td>@PriceHelper.Euro(item.UnitPrice)</td>
+                            <td>@PriceHelper.Euro(item.LineTotal)</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"><strong>Общо</strong></td>
+                        <td><strong>@PriceHelper.Euro(Model.Total)</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div style="margin-top:1.5rem;">
+                <a asp-controller="Catalog" asp-action="Index" class="btn">Продължи пазаруването</a>
+            </div>
+        </div>
+    </div>
+</section>
