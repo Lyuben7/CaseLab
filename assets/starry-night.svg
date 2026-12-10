@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" viewBox="0 0 600 700" role="img" aria-label="Starry Night phone case illustration">
+<defs>
+<linearGradient id="back" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#E8DFFC"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".41"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/></linearGradient>
+<filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="4" dy="22" stdDeviation="21" flood-color="#25202D" flood-opacity=".20"/></filter>
+<clipPath id="cl"><rect x="171" y="101" width="273" height="514" rx="46"/></clipPath>
+</defs>
+<rect width="600" height="700" fill="url(#back)"/>
+<circle cx="485" cy="110" r="125" fill="#D8C6FF" opacity=".07"/><circle cx="98" cy="610" r="120" fill="#D8C6FF" opacity=".08"/>
+<ellipse cx="303" cy="644" rx="146" ry="21" fill="#2E2343" opacity=".055"/>
+<g filter="url(#shadow)"><rect x="162" y="91" width="291" height="530" rx="53" fill="#414153" opacity=".7"/><rect x="168" y="97" width="279" height="518" rx="50" fill="#393658" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="5"/></g>
+<g clip-path="url(#cl)"><polygon points="272.0,279.0 277.3,292.7 292.0,293.5 280.6,302.8 284.3,317.0 272.0,309.0 259.7,317.0 263.4,302.8 252.0,293.5 266.7,292.7" fill="#EEE5FF"/><polygon points="356.0,342.0 360.3,353.1 372.2,353.7 363.0,361.3 366.0,372.8 356.0,366.3 346.0,372.8 349.0,361.3 339.8,353.7 351.7,353.1" fill="#EEE5FF"/><polygon points="234.0,410.0 237.5,419.1 247.3,419.7 239.7,425.9 242.2,435.3 234.0,430.0 225.8,435.3 228.3,425.9 220.7,419.7 230.5,419.1" fill="#EEE5FF"/><polygon points="368.0,471.0 376.1,491.9 398.4,493.1 381.1,507.3 386.8,528.9 368.0,516.8 349.2,528.9 354.9,507.3 337.6,493.1 359.9,491.9" fill="#EEE5FF"/><polygon points="250.0,552.0 254.3,563.1 266.2,563.7 257.0,571.3 260.0,582.8 250.0,576.3 240.0,582.8 243.0,571.3 233.8,563.7 245.7,563.1" fill="#EEE5FF"/><polygon points="328.0,597.0 331.0,604.8 339.4,605.3 332.9,610.6 335.1,618.7 328.0,614.2 320.9,618.7 323.1,610.6 316.6,605.3 325.0,604.8" fill="#EEE5FF"/><circle cx="315" cy="437" r="5" fill="#FFF"/><circle cx="412" cy="601" r="5" fill="#FFF"/><rect x="171" y="101" width="273" height="514" fill="url(#shine)"/><path d="M189 120 L189 589" stroke="#FFFFFF" stroke-opacity=".37" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="190" y="121" width="112" height="114" rx="31" fill="#FFF" fill-opacity=".33" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3"/>
+<circle cx="222" cy="154" r="25" fill="#343545" stroke="#FFFFFF" stroke-width="4"/><circle cx="222" cy="154" r="15" fill="#111624"/><circle cx="216" cy="148" r="5" fill="#8D9DB6" opacity=".9"/>
+<circle cx="266" cy="198" r="25" fill="#343545" stroke="#FFFFFF" stroke-width="4"/><circle cx="266" cy="198" r="15" fill="#111624"/><circle cx="260" cy="192" r="5" fill="#8D9DB6" opacity=".9"/>
+<circle cx="275" cy="149" r="10" fill="#FFFAE9" stroke="#FFF" stroke-opacity=".9" stroke-width="4"/><circle cx="216" cy="201" r="6" fill="#2B303A" opacity=".55"/>
+<path d="M165 273 v68 M451 286 v55" stroke="#252535" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CaseLab - дипломен уеб проект за магазин за кейсове.">
+  <title>Продукт | CaseLab</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="topbar">CaseLab · Кейсове с характер</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CaseLab - Начало">case<span>lab.</span></a>
+      <nav class="main-nav" aria-label="Основно меню">
+        <a href="index.html">Начало</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">За нас</a>
+        <a href="creator.html">За автора</a>
+        <a href="contact.html">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <a href="account.html" class="account-shortcut" id="account-link" aria-label="Вход или профил">Вход</a>
+        <button type="button" class="icon-button" id="open-cart" aria-label="Отвори количката">🛍 <span id="cart-count" class="count">0</span></button>
+        <button type="button" class="icon-button menu-button" id="menu-button" aria-label="Отвори менюто" aria-controls="mobile-nav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Мобилно меню">
+        <a href="index.html">Начало</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">За нас</a>
+        <a href="creator.html">За автора</a>
+        <a href="account.html">Вход / Профил</a>
+        <a href="contact.html">Контакти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section"><div class="container">
+      <p class="breadcrumbs"><a href="catalog.html">Каталог</a> / <span id="crumb-product">Продукт</span></p>
+      <div id="product-details" class="product-layout"></div>
+    </div></section>
+    <section class="section white-section"><div class="container">
+      <div class="section-heading"><h2>Още модели</h2></div>
+      <div id="similar-products" class="product-grid"></div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div><a href="index.html" class="brand">case<span>lab.</span></a><p>Демонстрационен магазин за кейсове за телефони.<br>Учебен проект, без реални продажби.</p></div>
+      <div><strong>Страници</strong><a href="catalog.html">Каталог</a><a href="about.html">За нас</a><a href="creator.html">За автора</a><a href="contact.html">Контакти</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© CaseLab · Учебен проект</span><span>Учебен проект · CaseLab</span></div>
+  </footer>
+
+  <!-- Количката присъства на всяка страница. JavaScript попълва съдържанието. -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-panel" class="cart-panel" role="dialog" aria-modal="true" aria-label="Количка" aria-hidden="true">
+    <div class="cart-heading"><h2>Количка</h2><button type="button" id="close-cart" class="icon-button" aria-label="Затвори">✕</button></div>
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+  </aside>
+</body>
+</html>

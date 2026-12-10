@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CaseLab - дипломен уеб проект за магазин за кейсове.">
+  <title>Контакти | CaseLab</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="topbar">CaseLab · Кейсове с характер</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CaseLab - Начало">case<span>lab.</span></a>
+      <nav class="main-nav" aria-label="Основно меню">
+        <a href="index.html">Начало</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">За нас</a>
+        <a href="creator.html">За автора</a>
+        <a href="contact.html" class="active" aria-current="page">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <a href="account.html" class="account-shortcut" id="account-link" aria-label="Вход или профил">Вход</a>
+        <button type="button" class="icon-button" id="open-cart" aria-label="Отвори количката">🛍 <span id="cart-count" class="count">0</span></button>
+        <button type="button" class="icon-button menu-button" id="menu-button" aria-label="Отвори менюто" aria-controls="mobile-nav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Мобилно меню">
+        <a href="index.html">Начало</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">За нас</a>
+        <a href="creator.html">За автора</a>
+        <a href="account.html">Вход / Профил</a>
+        <a href="contact.html" class="active" aria-current="page">Контакти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">ВРЪЗКА С НАС</p>
+        <h1>Контакти</h1>
+        <p>Имате въпрос за модел, цвят или съвместимост? Използвайте формата за запитване по-долу.</p>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container contact-layout">
+        <div class="contact-column">
+          <div class="section-heading">
+            <h2>Свържете се с нас</h2>
+            <p>Попълнете данните и напишете въпроса си. Всички полета са задължителни.</p>
+          </div>
+          <form id="contact-form" class="contact-form contact-form-clean">
+            <div class="contact-form-row">
+              <label for="contact-name">Име
+                <input type="text" id="contact-name" name="name" placeholder="Вашето име" autocomplete="name" minlength="2" maxlength="80" required>
+              </label>
+              <label for="contact-email">Имейл адрес
+                <input type="email" id="contact-email" name="email" placeholder="example@email.com" autocomplete="email" maxlength="120" required>
+              </label>
+            </div>
+            <label for="contact-subject">Тема
+              <select id="contact-subject" name="subject" required>
+                <option value="" disabled selected>Изберете тема</option>
+                <option value="Продукт и дизайн">Въпрос за продукт или дизайн</option>
+                <option value="Съвместимост">Съвместимост с телефон</option>
+                <option value="Друго">Друго запитване</option>
+              </select>
+            </label>
+            <label for="contact-message">Съобщение
+              <textarea id="contact-message" name="message" rows="6" placeholder="Опишете накратко с какво можем да помогнем…" minlength="10" maxlength="1500" required></textarea>
+            </label>
+            <div class="contact-actions">
+              <button type="submit" class="btn">Изпрати запитване</button>
+            </div>
+            <p id="contact-result" class="form-result" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="contact-column">
+          <div class="section-heading">
+            <h2>Къде е създаден проектът?</h2>
+            <p>Местоположение на училището на авторката.</p>
+          </div>
+          <div class="map-box" id="school-map">
+            <!-- Google Maps: официално вградена карта от страницата на училището. Нужен е интернет. -->
+            <iframe
+              title="Карта с местоположението на ПГ по механотехника Проф. Цветан Лазаров, Пловдив"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2959.0579396534276!2d24.750958676468954!3d42.12764284975291!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14acd053d174fcc7:0x3ce6bf6b94340b10!2z0LYu0LouINCl0YDQuNGB0YLQviDQkdC-0YLQtdCyIC0g0KHQtdCy0LXRgNCu0LbQtdC9LCDRg9C7LiDigJ7QkdGA0LDRgtGPINCR0YrQutGB0YLQvtC94oCcIDcx0JAsIDQwMzAg0J_Qu9C-0LLQtNC40LI!5e0!3m2!1sbg!2sbg!4v1774427637654!5m2!1sbg!2sbg"
+              width="600"
+              height="360"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              sandbox="allow-scripts allow-same-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="map-details">
+            <p class="eyebrow">ПЛОВДИВ</p>
+            <h3>Професионална гимназия по механотехника „Проф. Цветан Лазаров“</h3>
+            <p class="map-address">ул. „Братя Бъкстон“ №71А, Пловдив, България</p>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%D0%9F%D0%93%D0%9C%D0%A2%20%D0%9F%D1%80%D0%BE%D1%84.%20%D0%A6%D0%B2%D0%B5%D1%82%D0%B0%D0%BD%20%D0%9B%D0%B0%D0%B7%D0%B0%D1%80%D0%BE%D0%B2%2C%20%D0%91%D1%80%D0%B0%D1%82%D1%8F%20%D0%91%D1%8A%D0%BA%D1%81%D1%82%D0%BE%D0%BD%2071%D0%90%2C%20%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2" target="_blank" rel="noopener noreferrer">Виж в Google Maps <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section contact-help">
+      <div class="container">
+        <div class="contact-help-inner">
+          <h2>Как да изберете подходящ кейс?</h2>
+          <p>Проверете точния модел на телефона си и разгледайте описанията на продуктите. Ако се колебаете между два дизайна, може да ги сравните в каталога.</p>
+          <a class="btn btn-outline" href="catalog.html">Към каталога</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div><a href="index.html" class="brand">case<span>lab.</span></a><p>Демонстрационен магазин за кейсове за телефони.<br>Учебен проект, без реални продажби.</p></div>
+      <div><strong>Страници</strong><a href="catalog.html">Каталог</a><a href="about.html">За нас</a><a href="creator.html">За автора</a><a href="contact.html">Контакти</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© CaseLab · Учебен проект</span><span>ASP.NET Core + SQLite</span></div>
+  </footer>
+
+  <!-- Количката присъства на всяка страница. JavaScript попълва съдържанието. -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-panel" class="cart-panel" role="dialog" aria-modal="true" aria-label="Количка" aria-hidden="true">
+    <div class="cart-heading"><h2>Количка</h2><button type="button" id="close-cart" class="icon-button" aria-label="Затвори">✕</button></div>
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+  </aside>
+</body>
+</html>
